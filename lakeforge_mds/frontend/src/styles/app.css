@@ -1,0 +1,837 @@
+:root {
+  /* Framed Sheet tokens (seed 1074068688) with Lakehouse slate-blue-grey frame face */
+  --ground: #f4f7f9;
+  --surface: #ffffff;
+  --raised: #f7f9fb;
+  --active: #e7ecef;
+  --border: #e5e8eb;
+  --rule: #eff1f3;
+  --control: #c9cdd2;
+  --text: #131416;
+  --muted: #5a5d60;
+  --faint: #676b70;
+  --primary: #181a1d;
+  --accent: #1b6c80;
+  --positive: #1e7b4f;
+  --negative: #c4242a;
+  --warning: #92400e;
+  --chart-1: #1b6c80;
+  --chart-2: #2f70bb;
+  --chart-3: #a86f0c;
+  --pill-positive-bg: #dcfae5;
+  --pill-positive-ink: #04250e;
+  --pill-negative-bg: #ffedea;
+  --pill-negative-ink: #831c1e;
+  --pill-warning-bg: #fffbeb;
+  --pill-warning-ink: #92400e;
+  --pill-neutral-bg: #ebedee;
+  --pill-neutral-ink: #353736;
+  --grid: #e5e7eb;
+
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-chip: 4px;
+  --radius-sheet: 16px;
+  --sheet-inset: 8px;
+  --sidebar-width: 228px;
+  --topbar-height: 48px;
+  --gap: 24px;
+  --pad: 24px;
+  --control-height: 32px;
+  --row-height: 48px;
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-title: 22px;
+  --fs-section: 16px;
+  --fs-kpi: 28px;
+  --fs-body: 14px;
+  --fs-small: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Framed Sheet Shell ────────────────────────────────────────── */
+
+.lf-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--topbar-height) 1fr;
+  height: 100vh;
+  background: var(--ground);
+  overflow: hidden;
+}
+
+.lf-brand-corner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background: var(--ground);
+}
+
+.lf-logo-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.lf-brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.lf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 8px;
+  background: var(--ground);
+  gap: 16px;
+}
+
+.lf-topbar-search {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+}
+
+.lf-topbar-search input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 12px 0 34px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+}
+
+.lf-topbar-search input::placeholder {
+  color: var(--faint);
+}
+
+.lf-topbar-search input:focus {
+  border-color: var(--accent);
+}
+
+.lf-topbar-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.lf-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lf-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.lf-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 10px 14px;
+  background: var(--ground);
+  overflow-y: auto;
+}
+
+.lf-nav-group {
+  margin-bottom: 18px;
+}
+
+.lf-nav-group-label {
+  padding: 6px 10px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lf-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  margin-bottom: 2px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.lf-nav-item:hover {
+  background: var(--active);
+  color: var(--text);
+}
+
+.lf-nav-item.is-active {
+  background: var(--active);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.lf-nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lf-nav-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-chip);
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.lf-user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.lf-user-meta {
+  min-width: 0;
+}
+
+.lf-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lf-user-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Inset White Sheet ─────────────────────────────────────────── */
+
+.lf-sheet-wrap {
+  padding: 0 var(--sheet-inset) var(--sheet-inset) 0;
+  overflow: hidden;
+  display: flex;
+}
+
+.lf-sheet {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sheet);
+  overflow-y: auto;
+  padding: var(--pad);
+}
+
+/* ── Typography & Header Rows ──────────────────────────────────── */
+
+.lf-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: var(--gap);
+}
+
+.lf-page-title {
+  margin: 0;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.lf-page-finding {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.lf-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lf-section {
+  margin-bottom: var(--gap);
+}
+
+.lf-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lf-section-title {
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lf-section-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Buttons & Controls ────────────────────────────────────────── */
+
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--control-height);
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.lf-btn:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.lf-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lf-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.lf-btn-primary:hover:not(:disabled) {
+  background: #2c3035;
+}
+
+.lf-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.lf-btn-ghost:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.lf-select, .lf-input {
+  height: var(--control-height);
+  padding: 0 10px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+}
+
+.lf-select:focus, .lf-input:focus {
+  border-color: var(--accent);
+}
+
+/* ── Divided KPI Strip & Cards ─────────────────────────────────── */
+
+.lf-kpi-strip {
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: var(--gap);
+}
+
+.lf-kpi-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.lf-kpi-cell:last-child {
+  border-right: none;
+}
+
+.lf-kpi-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.lf-kpi-value {
+  font-size: var(--fs-kpi);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-kpi-value.is-lead {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.lf-kpi-unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.lf-kpi-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.lf-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.lf-grid-2-1 {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* ── Underline Tabs ────────────────────────────────────────────── */
+
+.lf-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.lf-tab {
+  position: relative;
+  padding: 8px 2px 10px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.lf-tab:hover {
+  color: var(--text);
+}
+
+.lf-tab.is-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lf-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ── Tables (Rules & Alignment, Zero Zebra) ────────────────────── */
+
+.lf-table-wrap {
+  overflow-x: auto;
+}
+
+.lf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.lf-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.lf-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.lf-table th.num,
+.lf-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-table tbody tr:hover {
+  background: var(--raised);
+}
+
+.lf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Pills & Status Marks ──────────────────────────────────────── */
+
+.lf-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-chip);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lf-pill-positive {
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+}
+
+.lf-pill-negative {
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+}
+
+.lf-pill-warning {
+  background: var(--pill-warning-bg);
+  color: var(--pill-warning-ink);
+  border: 1px solid #fde68a;
+}
+
+.lf-pill-neutral {
+  background: var(--pill-neutral-bg);
+  color: var(--pill-neutral-ink);
+}
+
+/* ── Signature Element: Medallion Pipeline Flow Canvas ─────────── */
+
+.lf-dag-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.lf-dag-col {
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px;
+}
+
+.lf-dag-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lf-dag-node {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.12s ease;
+}
+
+.lf-dag-node:last-child {
+  margin-bottom: 0;
+}
+
+.lf-dag-node:hover {
+  border-color: var(--control);
+}
+
+.lf-dag-node.is-selected {
+  border-color: var(--accent);
+  border-left-width: 3px;
+}
+
+.lf-dag-node.is-blocked {
+  border-color: var(--negative);
+}
+
+.lf-dag-node-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+  word-break: break-all;
+}
+
+.lf-dag-node-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── SQL Editor & Code Blocks ──────────────────────────────────── */
+
+.lf-code-editor {
+  width: 100%;
+  min-height: 150px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  resize: vertical;
+  outline: none;
+}
+
+.lf-code-editor:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.lf-pre {
+  margin: 0;
+  padding: 14px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--text);
+}
+
+.lf-notice {
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.lf-notice-error {
+  background: var(--pill-negative-bg);
+  color: var(--pill-negative-ink);
+  border: 1px solid #fecaca;
+}
+
+.lf-notice-warn {
+  background: var(--pill-warning-bg);
+  color: var(--pill-warning-ink);
+  border: 1px solid #fde68a;
+}
+
+.lf-empty {
+  padding: 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── Login Modal / Gate ────────────────────────────────────────── */
+
+.lf-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ground);
+  padding: 24px;
+}
+
+.lf-login-card {
+  width: 440px;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sheet);
+  padding: 28px;
+}
+
+.lf-field {
+  margin-bottom: 16px;
+}
+
+.lf-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.lf-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.lf-demo-accounts {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.lf-demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ── Responsive Phone / Tablet Fold ────────────────────────────── */
+
+.lf-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .lf-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 48px 1fr;
+  }
+  .lf-brand-corner,
+  .lf-topbar,
+  .lf-sidebar {
+    display: none;
+  }
+  .lf-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--ground);
+    border-bottom: 1px solid var(--border);
+  }
+  .lf-sheet-wrap {
+    padding: 0;
+  }
+  .lf-sheet {
+    border: none;
+    border-radius: 0;
+    padding: 16px;
+  }
+  .lf-dag-columns {
+    grid-template-columns: 1fr;
+  }
+  .lf-grid-2,
+  .lf-grid-2-1 {
+    grid-template-columns: 1fr;
+  }
+  .lf-kpi-strip {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
